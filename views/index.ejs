@@ -1,0 +1,120 @@
+<%- include("partials/header.ejs") %>
+
+    <body>
+<!-- Main Navigation Bar - used for site navigation on index page -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/"> Famous Quotes</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Search Quotes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin">Admin Panel</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="text-center mb-5"> Quote Finder</h1>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-search"></i> Search by Keyword
+                    </div>
+                    <div class="card-body">
+                        <form action="/searchByKeyword">
+                            <div class="mb-3">
+                                <input type="text" name="keyword" class="form-control" placeholder="Enter keyword..." required>
+                            </div>
+                            <button class="btn btn-primary w-100">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+<!-- Search by Author Card -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-person"></i> Search by Author
+                    </div>
+                    <div class="card-body">
+                        <form action="/searchByAuthor">
+                            <div class="mb-3">
+                                <select name="authorId" class="form-select" required>
+                                    <option value="">Select an author...</option>
+                                    <% for (author of authors) { %>
+                                        <option value="<%= author.authorId %>">
+                                            <%= author.firstName %> <%= author.lastName %>
+                                        </option>
+                                    <% } %>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary w-100">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-tags"></i> Search by Category
+                    </div>
+                    <div class="card-body">
+                        <form action="/searchByCategory">
+                            <div class="mb-3">
+                                <select name="category" class="form-select" required>
+                                    <option value="">Select a category...</option>
+                                    <% for (cat of categories) { %>
+                                        <option value="<%= cat.category %>">
+                                            <%= cat.category %>
+                                        </option>
+                                    <% } %>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary w-100">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-heart"></i> Search by Likes Range
+                    </div>
+                    <div class="card-body">
+                        <form action="/searchByLikes">
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <label class="form-label">Min Likes</label>
+                                    <input type="number" name="minLikes" class="form-control" placeholder="0" min="0">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">Max Likes</label>
+                                    <input type="number" name="maxLikes" class="form-control" placeholder="999" min="0">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary w-100">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <%- include("partials/footer.ejs") %>
+    </body>
+
+    </html>

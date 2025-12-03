@@ -1,0 +1,95 @@
+<%- include("partials/header.ejs") %>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/"> Famous Quotes</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Search Quotes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin">Admin Panel</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="text-center mb-4"> Edit Author</h1>
+
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="/admin/authors/edit/<%= author.authorId %>">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="firstName" class="form-label">First Name *</label>
+                            <input type="text" class="form-control" id="firstName" name="firstName" value="<%= author.firstName %>" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="lastName" class="form-label">Last Name *</label>
+                            <input type="text" class="form-control" id="lastName" name="lastName" value="<%= author.lastName %>" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="dob" class="form-label">Date of Birth</label>
+                            <input type="date" class="form-control" id="dob" name="dob" value="<%= author.dob ? author.dob.toISOString() : '' %>">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="dod" class="form-label">Date of Death</label>
+                            <input type="date" class="form-control" id="dod" name="dod" value="<%= author.dod ? author.dod.toISOString() : '' %>">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="sex" class="form-label">Sex</label>
+                            <select class="form-select" id="sex" name="sex">
+                                <option value="">Select...</option>
+                                <option value="M" <%= author.sex === 'M' ? 'selected' : '' %>>Male</option>
+                                <option value="F" <%= author.sex === 'F' ? 'selected' : '' %>>Female</option>
+                                <option value="Other" <%= author.sex === 'Other' ? 'selected' : '' %>>Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="profession" class="form-label">Profession</label>
+                            <input type="text" class="form-control" id="profession" name="profession" value="<%= author.profession || '' %>" placeholder="e.g., Philosopher, Writer">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" class="form-control" id="country" name="country" value="<%= author.country || '' %>" placeholder="e.g., USA, EUR">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="portrait" class="form-label">Portrait URL</label>
+                        <input type="url" class="form-control" id="portrait" name="portrait" value="<%= author.portrait || '' %>" placeholder="https://PhotoOps.com/image.jpg">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="biography" class="form-label">Biography</label>
+                        <textarea class="form-control" id="biography" name="biography" rows="5" placeholder="Enter author's biography..."><%= author.biography || '' %></textarea>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="bi bi-check-circle"></i> Update Author
+                        </button>
+                        <a href="/admin/authors" class="btn btn-secondary btn-lg">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <%- include("partials/footer.ejs") %>
+</body>
+
+</html>

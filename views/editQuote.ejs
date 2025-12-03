@@ -1,0 +1,78 @@
+<%- include("partials/header.ejs") %>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/"> Famous Quotes</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Search Quotes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin">Admin Panel</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="text-center mb-4"> Edit Quote</h1>
+
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="/admin/quotes/edit/<%= quote.quoteId %>">
+                    <div class="mb-3">
+                        <label for="quote" class="form-label">Quote Text *</label>
+                        <textarea class="form-control" id="quote" name="quote" rows="4" required placeholder="Enter the quote text..."><%= quote.quote %></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="authorId" class="form-label">Author *</label>
+                            <select class="form-select" id="authorId" name="authorId" required>
+                                <option value="">Select an author...</option>
+                                <% for (let author of authors) { %>
+                                    <option value="<%= author.authorId %>" <%= author.authorId === quote.authorId ? 'selected' : '' %>>
+                                        <%= author.firstName %> <%= author.lastName %>
+                                    </option>
+                                <% } %>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="category" class="form-label">Category *</label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="">Select a category...</option>
+                                <% for (let cat of categories) { %>
+                                    <option value="<%= cat.category %>" <%= cat.category === quote.category ? 'selected' : '' %>>
+                                        <%= cat.category %>
+                                    </option>
+                                <% } %>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="likes" class="form-label">Likes</label>
+                        <input type="number" class="form-control" id="likes" name="likes" value="<%= quote.likes || 0 %>" min="0" placeholder="Number of likes">
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="bi bi-check-circle"></i> Update Quote
+                        </button>
+                        <a href="/admin/quotes" class="btn btn-secondary btn-lg">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <%- include("partials/footer.ejs") %>
+</body>
+
+</html>
